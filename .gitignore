@@ -1,5 +1,9 @@
 .vs/
 bin/
 obj/
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env.local
+Frontend/.env.*.local
 *.user
 *.suo
