@@ -45,7 +45,6 @@ public sealed class DocumentChunkRepository(NpgsqlDataSource dataSource)
             SELECT document_id, chunk_number, file_name, content
             FROM document_chunks
             WHERE embedding_model = $2
-                AND 1 - (embedding <=> $1::vector) >= 0.7
             ORDER BY embedding <=> $1::vector
             LIMIT 5;
             """);
