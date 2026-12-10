@@ -4,7 +4,7 @@ using Docs.Models;
 namespace Docs.Services;
 
 public sealed class QuestionAnsweringService(
-    OllamaEmbeddingClient embeddingClient, DocumentChunkRepository repository, AnswerModelClient answerClient)
+    OllamaEmbeddingClient embeddingClient, DocumentChunkRepository repository, IAnswerModelClient answerClient)
 {
     public async Task<AskQuestionResponse> AskAsync(string question, CancellationToken cancellationToken)
     {

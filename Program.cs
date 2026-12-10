@@ -17,7 +17,18 @@ builder.Services.AddSingleton<DocumentChunkRepository>();
 builder.Services.AddScoped<DocumentIndexingService>();
 builder.Services.AddScoped<QuestionAnsweringService>();
 builder.Services.AddHttpClient<OllamaEmbeddingClient>(ConfigureOllama);
-builder.Services.AddHttpClient<AnswerModelClient>(ConfigureOllama);
+switch ((builder.Configuration["Chat:Provider"] ?? "Ollama").Trim().ToUpperInvariant())
+{
+    case "OLLAMA":
+        builder.Services.AddHttpClient<IAnswerModelClient, OllamaAnswerModelClient>(ConfigureOllama);
+        break;
+    case "GROQ":
+        builder.Services.AddHttpClient<IAnswerModelClient, GroqAnswerModelClient>(client =>
+            client.BaseAddress = new Uri("https://api.groq.com/openai/v1/"));
+        break;
+    default:
+        throw new InvalidOperationException("Chat:Provider must be Ollama or Groq.");
+}
 
 var app = builder.Build();
 app.UseExceptionHandler();
