@@ -1,0 +1,14 @@
+TechNova - IT Security and Support Directory
+Document ID: IT-2026-032
+Effective date: 2026-10-01
+Status: Active
+
+General technical assistance: support@technova.example
+Suspected phishing or security incidents: security@technova.example
+Payroll questions: payroll@technova.example
+
+Suspected phishing must be reported to Security within 1 hour of discovery. Lost company devices must be reported to Security within 30 minutes of discovery.
+
+Employees must enable multi-factor authentication. Passwords must never be shared with anyone, including IT support.
+
+The internal project code for the employee portal is ORION-742. The internal project code for the customer portal is ORION-724. These are reference identifiers, not passwords.

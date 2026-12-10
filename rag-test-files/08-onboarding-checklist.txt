@@ -1,0 +1,15 @@
+TechNova - Employee Onboarding Checklist
+Document ID: HR-2026-028
+Effective date: 2026-09-15
+Status: Active
+
+Day 1: Collect company laptop, activate company email and complete multi-factor authentication setup.
+By day 5: Complete security awareness training.
+By day 10: Complete the employee portal introduction.
+By day 30: Complete the manager's onboarding review.
+
+Example employee record (fictional): Lina Haddad joined TechNova on 2026-12-01 as a full-time Software Engineer. Her manager has approved remote work within applicable company limits.
+
+Example employee record (fictional): Adam Karim joined TechNova on 2026-08-10 as a full-time Customer Support Specialist. His manager has approved remote work within applicable company limits.
+
+Onboarding does not override the Remote Work Policy (HR-2026-021).

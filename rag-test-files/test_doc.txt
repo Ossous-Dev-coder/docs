@@ -1,0 +1,25 @@
+Employee Handbook
+
+Company Name: TechNova
+
+Working Hours:
+Employees work from Monday to Friday, from 9 AM to 5 PM.
+
+Annual Leave:
+Each employee receives 22 days of paid annual leave.
+Leave requests must be submitted at least 7 days in advance.
+
+Remote Work:
+Employees can work remotely up to 3 days per week with manager approval.
+
+Sick Leave:
+Employees must notify their manager before 9 AM if they are sick.
+
+Security Policy:
+Employees must use strong passwords and enable two-factor authentication.
+
+Equipment:
+The company provides laptops and other necessary work equipment.
+
+Technical Support:
+Employees can contact support@technova.example for technical assistance.

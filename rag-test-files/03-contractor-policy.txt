@@ -1,0 +1,10 @@
+TechNova - Independent Contractor Policy
+Document ID: LEG-2026-008
+Effective date: 2026-05-01
+Status: Active
+
+Independent contractors do not receive employee paid annual leave or employee sick leave. Planned absences must be communicated to the project manager at least 3 calendar days in advance.
+
+Contractors may work remotely unless their individual contract specifies an on-site requirement. They must not access production systems without written Security team authorization.
+
+Contractor invoices are processed within 15 business days of approval. Employee payroll follows a separate policy.
