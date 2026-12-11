@@ -54,17 +54,20 @@ export function DocumentUpload() {
     <aside className="documents-panel" aria-labelledby="documents-heading">
       <div className="section-icon"><FileText aria-hidden="true" size={22} /></div>
       <h2 id="documents-heading" className="mt-4 text-xl font-semibold">Documents</h2>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted">Upload a text file to make its passages searchable.</p>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted">Upload a document to make its passages searchable.</p>
       <form className="mt-6" aria-labelledby="documents-heading" action="/api/documents" method="post"
         encType="multipart/form-data" onSubmit={handleUpload}>
-        <label className="field-label" htmlFor="document">Text file</label>
+        <label className="field-label" htmlFor="document">Document file</label>
         <input
-          className="file-field" ref={fileInput} id="document" name="file" type="file" accept=".txt,text/plain"
+          className="file-field" ref={fileInput} id="document" name="file" type="file"
+          accept=".txt,.pdf,text/plain,application/pdf"
           required disabled={uploading} aria-describedby="document-hint document-error"
           aria-invalid={Boolean(validationError)}
           onChange={() => { setValidationError(''); setRequestError(''); setStatus('') }}
         />
-        <p className="mt-2 text-sm text-muted" id="document-hint">UTF-8 .txt · Up to 64 KB</p>
+        <p className="mt-2 text-sm text-muted" id="document-hint">
+          UTF-8 text (.txt) up to 64 KiB or PDF with selectable text (.pdf) up to 5 MiB.
+        </p>
         <p className="error-text" id="document-error" role="alert">{validationError || requestError}</p>
         <Button className="mt-4 w-full sm:w-auto" type="submit" variant="tonal" disabled={uploading}>
           {uploading ? <LoaderCircle className="motion-safe:animate-spin" size={18} aria-hidden="true" /> : <Upload size={18} aria-hidden="true" />}
