@@ -1,4 +1,5 @@
 export const maxFileBytes = 64 * 1024
+const maxPdfFileBytes = 5 * 1024 * 1024
 export const maxQuestionLength = 1000
 
 interface IndexedDocument {
@@ -22,9 +23,15 @@ interface ProblemDetails {
 }
 
 export function validateDocument(file: File): string | undefined {
-  if (!/\.txt$/i.test(file.name)) return 'Choose a UTF-8 .txt file.'
+  if (/\.pdf$/i.test(file.name)) {
+    if (file.size === 0) return 'Choose a PDF that is not empty.'
+    if (file.size > maxPdfFileBytes) return 'Choose a PDF that is 5 MiB or smaller.'
+    return
+  }
+
+  if (!/\.txt$/i.test(file.name)) return 'Choose a UTF-8 .txt file or a .pdf file.'
   if (file.size === 0) return 'Choose a file that contains text.'
-  if (file.size > maxFileBytes) return 'Choose a file that is 64 KB or smaller.'
+  if (file.size > maxFileBytes) return 'Choose a text file that is 64 KiB or smaller.'
 }
 
 async function post<T>(path: string, body: BodyInit, contentType?: string): Promise<T> {

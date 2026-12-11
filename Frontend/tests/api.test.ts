@@ -4,13 +4,20 @@ import { askQuestion, maxFileBytes, uploadDocument, validateDocument } from '../
 
 test('validates text file type, size, and empty uploads', () => {
   assert.equal(validateDocument(new File(['hello'], 'DOC.TXT')), undefined)
-  assert.match(validateDocument(new File(['hello'], 'doc.pdf'))!, /\.txt/)
+  assert.match(validateDocument(new File(['hello'], 'doc.docx'))!, /\.txt.*\.pdf/)
   assert.match(validateDocument(new File([], 'doc.txt'))!, /contains text/)
-  assert.match(validateDocument(new File([new Uint8Array(maxFileBytes + 1)], 'doc.txt'))!, /64 KB/)
+  assert.match(validateDocument(new File([new Uint8Array(maxFileBytes + 1)], 'doc.txt'))!, /64 KiB/)
+})
+
+test('validates the PDF file name and size', () => {
+  const maxPdfBytes = 5 * 1024 * 1024
+  assert.equal(validateDocument(new File([new Uint8Array(maxPdfBytes)], 'DOC.PDF')), undefined)
+  assert.match(validateDocument(new File([], 'doc.pdf'))!, /empty/)
+  assert.match(validateDocument(new File([new Uint8Array(maxPdfBytes + 1)], 'doc.pdf'))!, /5 MiB/)
 })
 
 test('posts a file as multipart form data', async ({ mock }) => {
-  const file = new File(['hello'], 'doc.txt')
+  const file = new File(['%PDF-1.7'], 'doc.pdf', { type: 'application/pdf' })
   const result = { documentId: 'document-id', chunkCount: 1 }
   mock.method(globalThis, 'fetch', async (path: string, request: RequestInit) => {
     assert.equal(path, '/api/documents')
