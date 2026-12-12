@@ -1,4 +1,4 @@
-namespace Docs.Services;
+namespace SmartArchive.Services;
 
 public sealed class OllamaEmbeddingClient(HttpClient httpClient, IConfiguration configuration)
 {

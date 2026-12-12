@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Docs.Models;
+namespace SmartArchive.Models;
 
 /// <param name="Question">Required question text, limited to 1,000 characters.</param>
 public sealed record AskQuestionRequest(

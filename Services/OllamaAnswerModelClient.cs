@@ -1,6 +1,6 @@
-using Docs.Models;
+using SmartArchive.Models;
 
-namespace Docs.Services;
+namespace SmartArchive.Services;
 
 public sealed class OllamaAnswerModelClient(
     HttpClient httpClient, IConfiguration configuration, ILogger<OllamaAnswerModelClient> logger) : IAnswerModelClient

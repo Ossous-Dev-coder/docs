@@ -1,7 +1,7 @@
-using Docs.Models;
+using SmartArchive.Models;
 using Npgsql;
 
-namespace Docs.Data;
+namespace SmartArchive.Data;
 
 public sealed class DocumentChunkRepository(NpgsqlDataSource dataSource)
 {

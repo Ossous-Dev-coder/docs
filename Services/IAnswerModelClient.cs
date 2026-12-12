@@ -1,7 +1,7 @@
 using System.Text.Json;
-using Docs.Models;
+using SmartArchive.Models;
 
-namespace Docs.Services;
+namespace SmartArchive.Services;
 
 public interface IAnswerModelClient
 {
