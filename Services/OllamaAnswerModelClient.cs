@@ -13,6 +13,7 @@ public sealed class OllamaAnswerModelClient(
         using var response = await httpClient.PostAsJsonAsync("api/chat", new
         {
             model,
+            // The selection parser expects one complete JSON message.
             stream = false,
             format = "json",
             options = new { temperature = 0 },

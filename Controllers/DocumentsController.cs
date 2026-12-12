@@ -13,11 +13,14 @@ public sealed class DocumentsController(DocumentIndexingService indexingService)
     private const int MaxTextFileSize = 64 * 1024;
     private const int MaxPdfFileSize = 5 * 1024 * 1024;
 
+    /// <summary>Indexes a UTF-8 text file or a PDF with selectable text and returns its document ID and chunk count.</summary>
     [HttpPost]
     [Consumes("multipart/form-data")]
+    // Allow room for multipart headers and boundaries beyond the file size limit.
     [RequestSizeLimit(MaxPdfFileSize + 4096)]
     public async Task<IActionResult> Upload(IFormFile file, CancellationToken cancellationToken)
     {
+        // Strip client directory components regardless of the path separator used.
         var fileName = Path.GetFileName(file.FileName.Replace('\\', '/'));
         var extension = Path.GetExtension(fileName).ToLowerInvariant();
         if (extension is not (".txt" or ".pdf"))
@@ -40,6 +43,7 @@ public sealed class DocumentsController(DocumentIndexingService indexingService)
             {
                 using var bytes = new MemoryStream();
                 await file.CopyToAsync(bytes, cancellationToken);
+                // Reject malformed UTF-8 before indexing can store replacement characters.
                 text = new UTF8Encoding(false, true).GetString(bytes.ToArray()).TrimStart('\uFEFF').Trim();
             }
         }

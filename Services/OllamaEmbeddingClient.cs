@@ -5,8 +5,10 @@ public sealed class OllamaEmbeddingClient(HttpClient httpClient, IConfiguration 
     public string Model => configuration["Ollama:EmbeddingModel"]
         ?? throw new InvalidOperationException("Configure Ollama:EmbeddingModel.");
 
+    /// <summary>Returns one embedding per input in the same order as the batch.</summary>
     public async Task<float[][]> EmbedAsync(string[] inputs, CancellationToken cancellationToken)
     {
+        // Reject oversized inputs so each stored vector represents the full passage text.
         using var response = await httpClient.PostAsJsonAsync(
             "api/embed", new { model = Model, input = inputs, truncate = false }, cancellationToken);
         response.EnsureSuccessStatusCode();

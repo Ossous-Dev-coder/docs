@@ -13,11 +13,13 @@ public sealed class DocumentIndexingService(OllamaEmbeddingClient embeddingClien
     {
         var documentId = Guid.NewGuid();
         var chunks = new List<DocumentChunk>();
+        // Overlap neighboring chunks so retrieval can retain context around a split.
         for (var start = 0; start < text.Length;)
         {
             var end = Math.Min(start + ChunkSize, text.Length);
             if (end < text.Length)
             {
+                // Look for a word boundary near the end, falling back to a cut that preserves surrogate pairs.
                 var boundary = text.LastIndexOfAny([' ', '\n', '\t'], end - 1, Overlap);
                 if (boundary >= 0)
                     end = boundary + 1;
@@ -32,6 +34,7 @@ public sealed class DocumentIndexingService(OllamaEmbeddingClient embeddingClien
                 break;
 
             start = end - Overlap;
+            // The overlap can land inside a UTF-16 surrogate pair independently of the end boundary.
             if (char.IsLowSurrogate(text[start]))
                 start--;
         }

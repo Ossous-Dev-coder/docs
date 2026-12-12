@@ -5,6 +5,11 @@ namespace Docs.Data;
 
 public sealed class DocumentChunkRepository(NpgsqlDataSource dataSource)
 {
+    /// <summary>Saves the chunks and their embeddings in a single transaction.</summary>
+    /// <param name="chunks">The chunks to persist.</param>
+    /// <param name="embeddings">One embedding per chunk, in the same order.</param>
+    /// <param name="model">The model that produced the embeddings.</param>
+    /// <param name="cancellationToken">Cancels the database operation.</param>
     public async Task SaveAsync(
         IReadOnlyList<DocumentChunk> chunks, float[][] embeddings, string model, CancellationToken cancellationToken)
     {
@@ -15,6 +20,7 @@ public sealed class DocumentChunkRepository(NpgsqlDataSource dataSource)
 		
 
 		await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        // Commit the batch together so a failed insert cannot leave a partially indexed document.
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         await using var batch = new NpgsqlBatch(connection, transaction);
 
@@ -38,6 +44,7 @@ public sealed class DocumentChunkRepository(NpgsqlDataSource dataSource)
         await transaction.CommitAsync(cancellationToken);
     }
 
+    /// <summary>Returns up to five nearest chunks embedded by the same model as the query.</summary>
     public async Task<List<DocumentChunk>> FindSimilarAsync(
         float[] embedding, string model, CancellationToken cancellationToken)
     {

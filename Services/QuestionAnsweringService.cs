@@ -9,6 +9,7 @@ public sealed class QuestionAnsweringService(
     public async Task<AskQuestionResponse> AskAsync(string question, CancellationToken cancellationToken)
     {
         var embeddings = await embeddingClient.EmbedAsync([question], cancellationToken);
+        // Compare the question only with passages embedded by the same model.
         var passages = await repository.FindSimilarAsync(embeddings[0], embeddingClient.Model, cancellationToken);
         if (passages.Count > 0)
         {
@@ -17,6 +18,7 @@ public sealed class QuestionAnsweringService(
                 selection.Passage <= passages.Count && !string.IsNullOrWhiteSpace(quote))
             {
                 var passage = passages[selection.Passage - 1];
+                // Verify the model's quote against the retrieved passage before citing it.
                 if (passage.Content.Contains(quote, StringComparison.Ordinal))
                     return new(quote, [passage with { Content = quote }]);
             }

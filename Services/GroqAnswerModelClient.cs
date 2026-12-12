@@ -24,6 +24,7 @@ public sealed class GroqAnswerModelClient(
         {
             model,
             temperature = 0,
+            // Request a JSON object for the shared answer-selection parser.
             response_format = new { type = "json_object" },
             messages = AnswerSelectionJson.CreateMessages(question, chunks)
         });

@@ -5,10 +5,15 @@ namespace Docs.Services;
 
 public interface IAnswerModelClient
 {
+    /// <summary>Asks the model to select an exact quote from the supplied passages.</summary>
+    /// <returns>A proposed selection, or <see langword="null"/> if the model output cannot be parsed as a selection.</returns>
     Task<AnswerSelection?> SelectAsync(
         string question, IReadOnlyList<DocumentChunk> chunks, CancellationToken cancellationToken);
 }
 
+/// <summary>A model-proposed quote and its position in the supplied passage list.</summary>
+/// <param name="Passage">The one-based passage position. Zero indicates that the model found no answer.</param>
+/// <param name="Quote">The proposed verbatim excerpt from that passage.</param>
 public sealed record AnswerSelection(int Passage, string? Quote);
 
 internal static class AnswerSelectionJson
