@@ -43,7 +43,7 @@ export function App() {
       <header className="site-header">
         <div className="page-width flex min-h-18 items-center gap-3">
           <span className="brand-icon"><Files size={21} aria-hidden="true" /></span>
-          <span className="text-xl font-semibold tracking-tight">Docs</span>
+          <span className="text-xl font-semibold tracking-tight">Smart Archive</span>
         </div>
       </header>
       <main className="page-width">

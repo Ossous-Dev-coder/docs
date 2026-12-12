@@ -1,10 +1,10 @@
 using System.Text;
-using Docs.Services;
+using SmartArchive.Services;
 using Microsoft.AspNetCore.Mvc;
 using UglyToad.PdfPig.Core;
 using UglyToad.PdfPig.Exceptions;
 
-namespace Docs.Controllers;
+namespace SmartArchive.Controllers;
 
 [ApiController]
 [Route("api/documents")]

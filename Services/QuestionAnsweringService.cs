@@ -1,7 +1,7 @@
-using Docs.Data;
-using Docs.Models;
+using SmartArchive.Data;
+using SmartArchive.Models;
 
-namespace Docs.Services;
+namespace SmartArchive.Services;
 
 public sealed class QuestionAnsweringService(
     OllamaEmbeddingClient embeddingClient, DocumentChunkRepository repository, IAnswerModelClient answerClient)

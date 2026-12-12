@@ -1,4 +1,4 @@
-namespace Docs.Models;
+namespace SmartArchive.Models;
 
 /// <remarks>
 /// Chunk numbers are one-based within a document. In a cited source, content can be

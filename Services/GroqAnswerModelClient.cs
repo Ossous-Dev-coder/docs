@@ -1,8 +1,8 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using Docs.Models;
+using SmartArchive.Models;
 
-namespace Docs.Services;
+namespace SmartArchive.Services;
 
 public sealed class GroqAnswerModelClient(
     HttpClient httpClient, IConfiguration configuration, ILogger<GroqAnswerModelClient> logger) : IAnswerModelClient

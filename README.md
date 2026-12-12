@@ -1,6 +1,6 @@
-# Docs
+# Smart Archive
 
-Docs lets you ask questions about documents you upload. Add a UTF-8 text file or a PDF with selectable text, ask a question, and see the exact passage used to answer it.
+Smart Archive lets you ask questions about documents you upload. Add a UTF-8 text file or a PDF with selectable text, ask a question, and see the exact passage used to answer it.
 
 ## How it works
 
@@ -21,7 +21,7 @@ The core upload, indexing, and question-answering workflow is implemented. The w
 | Questions | 1,000 characters per question |
 | Answers | One verified quote with a source, or a fallback message |
 
-Sample documents are in [rag-test-files](rag-test-files), and [docs.http](docs.http) contains example API requests for indexing, answering, and abstaining.
+Sample documents are in [rag-test-files](rag-test-files), and [smart-archive.http](smart-archive.http) contains example API requests for indexing, answering, and abstaining.
 
 ## Run locally
 

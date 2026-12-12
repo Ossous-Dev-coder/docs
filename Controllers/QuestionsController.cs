@@ -1,8 +1,8 @@
-using Docs.Models;
-using Docs.Services;
+using SmartArchive.Models;
+using SmartArchive.Services;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Docs.Controllers;
+namespace SmartArchive.Controllers;
 
 [ApiController]
 [Route("api/questions")]

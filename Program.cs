@@ -1,5 +1,5 @@
-using Docs.Data;
-using Docs.Services;
+using SmartArchive.Data;
+using SmartArchive.Services;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);

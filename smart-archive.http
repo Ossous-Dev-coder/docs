@@ -1,7 +1,7 @@
-@docs_HostAddress = https://localhost:7134
+@smartArchiveHostAddress = https://localhost:7134
 
 ### Index a sample document
-POST {{docs_HostAddress}}/api/documents
+POST {{smartArchiveHostAddress}}/api/documents
 Content-Type: multipart/form-data; boundary=docs-sample
 
 --docs-sample
@@ -12,13 +12,13 @@ Employees receive 20 days of annual leave each year.
 --docs-sample--
 
 ### Expect a quote with a source
-POST {{docs_HostAddress}}/api/questions
+POST {{smartArchiveHostAddress}}/api/questions
 Content-Type: application/json
 
 {"question":"How much vacation do employees get?"}
 
 ### Expect an abstention with an empty sources list on a clean sample database
-POST {{docs_HostAddress}}/api/questions
+POST {{smartArchiveHostAddress}}/api/questions
 Content-Type: application/json
 
 {"question":"When did World War I happen?"}
